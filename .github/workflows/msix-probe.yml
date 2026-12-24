@@ -1,0 +1,12 @@
+name: MSIX AF_UNIX probe
+on:
+  push:
+    branches: ['probe/**']
+jobs:
+  probe:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - shell: powershell
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File probe/outer.ps1
